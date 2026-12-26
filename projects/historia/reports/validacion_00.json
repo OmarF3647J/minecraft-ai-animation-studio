@@ -1,0 +1,27 @@
+{
+    "blender": "4.5.18 LTS",
+    "aprobadas": 4,
+    "total": 4,
+    "resultados": [
+        {
+            "prueba": "Version de Blender",
+            "correcto": true,
+            "detalle": "4.5.18 LTS"
+        },
+        {
+            "prueba": "Escena con geometria",
+            "correcto": true,
+            "detalle": "Objetos encontrados: 2"
+        },
+        {
+            "prueba": "Bloque de prueba",
+            "correcto": true,
+            "detalle": "Dimensiones: (1.0, 1.0, 1.0)"
+        },
+        {
+            "prueba": "Directorios del proyecto",
+            "correcto": true,
+            "detalle": "Faltantes: []"
+        }
+    ]
+}
