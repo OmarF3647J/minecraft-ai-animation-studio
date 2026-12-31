@@ -137,3 +137,7 @@ Entrega recursos al:
 - Documentar cada recurso.
 - Priorizar herramientas gratuitas y de código abierto.
 - No afirmar que un modelo está terminado sin validarlo.
+
+
+## Dirección visual de esta producción
+Consulta `projects/historia/deliverables/referencia_estilo_animacion.md`. Los modelos deben facilitar siluetas legibles, poses fuertes, apoyos físicos, expresión facial sencilla y contactos claros. Bruno requiere cuatro extremidades funcionales y centro de gravedad de oso; no debe convertirse en un humanoide. La geometría debe seguir siendo cúbica y fiel a Minecraft.
