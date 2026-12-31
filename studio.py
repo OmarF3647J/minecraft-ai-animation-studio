@@ -135,7 +135,7 @@ def write_plan(output_file, plan, force=False):
                 f"El plan ya existe: {display_path(output_file)}. "
                 "Usa --force para reemplazarlo; se conservará una copia .bak."
             )
-        timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
         backup = output_file.with_name(output_file.name + f".{timestamp}.bak")
         shutil.copy2(output_file, backup)
         print(f"Copia de seguridad: {display_path(backup)}")
