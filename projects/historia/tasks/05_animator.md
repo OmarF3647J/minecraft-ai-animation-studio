@@ -103,3 +103,7 @@ Entrega tu resultado en Markdown con estas secciones:
 - Recursos necesarios
 - Resultado para el siguiente agente
 - Dudas o problemas pendientes
+
+
+## Dirección visual obligatoria de esta producción
+Lee `projects/historia/deliverables/referencia_estilo_animacion.md` y úsala como guía para actuación, peso, ritmo Minecraft y polish. Prioriza primero blocking de poses, trayectorias y contactos; después peso e inercia, actuación facial y movimiento secundario. Bruno debe tener locomoción cuadrúpeda real; el Custodio debe moverse con masa e inercia. No animes el rescate de Steve ni las propuestas de P61/P63–P69 como hechos aprobados hasta resolverlas.
