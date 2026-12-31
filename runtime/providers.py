@@ -130,3 +130,70 @@ class OpenAIResponsesProvider:
         if not text:
             raise ProviderError("El proveedor terminó sin devolver texto utilizable.")
         return text
+
+class OllamaResponsesProvider:
+    """Adaptador local para Ollama mediante su endpoint OpenAI-compatible Responses."""
+
+    name = "ollama-responses"
+
+    def __init__(
+        self,
+        *,
+        model: str | None = None,
+        base_url: str | None = None,
+        timeout: int = 600,
+        max_output_tokens: int = 6000,
+    ) -> None:
+        self.model = model or os.getenv("OLLAMA_MODEL")
+        self.base_url = (base_url or os.getenv(
+            "OLLAMA_BASE_URL", "http://localhost:11434/v1"
+        )).rstrip("/")
+        self.timeout = timeout
+        self.max_output_tokens = max_output_tokens
+        if not self.model:
+            raise ProviderError(
+                "Falta OLLAMA_MODEL. Define el nombre de un modelo que ya tengas "
+                "descargado en Ollama."
+            )
+        if self.timeout <= 0:
+            raise ValueError("timeout debe ser mayor que cero.")
+
+    def generate(self, *, instructions: str, prompt: str) -> str:
+        body = {
+            "model": self.model,
+            "instructions": instructions,
+            "input": prompt,
+            "max_output_tokens": self.max_output_tokens,
+        }
+        request = urllib.request.Request(
+            self.base_url + "/responses",
+            data=json.dumps(body).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")[:2000]
+            raise ProviderError(
+                f"Ollama devolvió HTTP {exc.code}: {detail}"
+            ) from exc
+        except urllib.error.URLError as exc:
+            raise ProviderError(
+                "No se pudo conectar con Ollama. Comprueba que el servidor esté "
+                f"activo en {self.base_url}: {exc}"
+            ) from exc
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise ProviderError("Ollama devolvió una respuesta no válida.") from exc
+
+        status = payload.get("status")
+        if status not in (None, "completed"):
+            detail = payload.get("incomplete_details") or payload.get("error") or status
+            raise ProviderError(f"Ollama no terminó la generación: {detail}")
+
+        text = OpenAIResponsesProvider.extract_text(payload)
+        if not text:
+            raise ProviderError("Ollama terminó sin devolver texto utilizable.")
+        return text
+
