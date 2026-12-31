@@ -21,6 +21,9 @@ secrets/
 *.pem
 *.key
 
+# Estado local del runtime (checkpoints y manifiestos)
+.studio/
+
 # Sistema operativo
 .DS_Store
 Thumbs.db
