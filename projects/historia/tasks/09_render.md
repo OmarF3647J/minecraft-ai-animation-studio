@@ -104,3 +104,7 @@ Entrega tu resultado en Markdown con estas secciones:
 - Recursos necesarios
 - Resultado para el siguiente agente
 - Dudas o problemas pendientes
+
+
+## Dirección visual obligatoria de esta producción
+Lee `projects/historia/deliverables/referencia_estilo_animacion.md`. Antes de render final, valida pruebas cortas de blocking, peso, actuación, cámara, luz y VFX. Comprueba que las sombras no oculten acciones, que el motion blur conserve la lectura y que la paleta narrativa se mantenga plano a plano.
