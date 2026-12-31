@@ -52,3 +52,7 @@ No sobrescribir renders aprobados sin autorización.
 Verificar espacio disponible.
 Comprobar integridad de archivos.
 Mantener copias de seguridad de configuraciones.
+
+
+## Dirección visual de esta producción
+Consulta `projects/historia/deliverables/referencia_estilo_animacion.md`. Antes de secuencias largas, solicita pruebas cortas de blocking, peso, cámara, iluminación y VFX. Verifica legibilidad de siluetas, detalles en sombras, estabilidad del movimiento y continuidad de color. El motion blur y la profundidad de campo no deben borrar contactos o expresiones.
