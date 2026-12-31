@@ -49,3 +49,7 @@ Entrega configuraciones al Renderizador.
 Mantener continuidad entre planos.
 Priorizar legibilidad y composición.
 Evitar iluminación que oculte acciones importantes.
+
+
+## Dirección visual de esta producción
+Consulta `projects/historia/deliverables/referencia_estilo_animacion.md`. Prioriza iluminación cinematográfica con fuente reconocible, contraste controlado, separación de siluetas, profundidad y cámaras motivadas por la acción. Conserva la paleta aprobada: dorado hogar/reconciliación, azul peligro/noche y violeta misterio/portal. No ocultes rostros, apoyos ni acciones importantes con sombras, niebla o profundidad de campo.
