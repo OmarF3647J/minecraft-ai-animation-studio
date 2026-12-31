@@ -1,3 +1,5 @@
+import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -44,6 +46,22 @@ class PipelineTests(unittest.TestCase):
             stage["deliverable_file"].startswith("deliverables/")
             for stage in plan["production_stages"]
         ))
+
+    def test_existing_plan_is_protected_and_backed_up(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output = Path(temp_dir) / "production_plan.json"
+            original = '{"old": true}'
+            output.write_text(original, encoding="utf-8")
+
+            with self.assertRaises(FileExistsError):
+                studio.write_plan(output, {"new": True})
+            self.assertEqual(output.read_text(encoding="utf-8"), original)
+
+            studio.write_plan(output, {"new": True}, force=True)
+            backups = list(Path(temp_dir).glob("production_plan.json.*.bak"))
+            self.assertEqual(len(backups), 1)
+            self.assertEqual(json.loads(output.read_text(encoding="utf-8")), {"new": True})
+            self.assertEqual(backups[0].read_text(encoding="utf-8"), original)
 
 
 if __name__ == "__main__":
