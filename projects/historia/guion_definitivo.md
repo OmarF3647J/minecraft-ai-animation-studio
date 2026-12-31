@@ -12,7 +12,7 @@ Versión definitiva del guion, integrada con la dirección creativa y lista para
 
 ### Introducción
 
-Steve disfruta de una vida tranquila hasta que un portal aparece junto al bosque y las luces de la aldea empiezan a apagarse. Con la ayuda forzosa de un aldeano comerciante, descubrirá que el monstruo que los amenaza también necesita ser salvado.
+Steve disfruta de una vida tranquila hasta que un portal aparece junto al bosque y las luces de la aldea empiezan a apagarse. Con la ayuda de Bruno, un oso pardo comerciante, descubrirá que el monstruo que los amenaza también necesita ser salvado.
 
 ### Personajes
 
@@ -23,7 +23,7 @@ Steve disfruta de una vida tranquila hasta que un portal aparece junto al bosque
 - **Forma de hablar:** frases cortas, humor seco.
 - **Relación y evolución:** tolera a Bruno y termina confiando en él como amigo. Pasa de querer paz para sí a defenderla para todos.
 
-**Bruno, el aldeano**
+**Bruno, el oso pardo**
 
 - **Personalidad:** nervioso, charlatán, comerciante compulsivo, de buen corazón.
 - **Objetivo y motivación:** arreglar su error sin que nadie se entere, porque teme que la aldea lo rechace.
@@ -184,7 +184,7 @@ La recoge. El portal parpadea y parece apagarse. Bruno envuelve el cristal en un
 
 **STEVE:** La aldea está a oscuras, Bruno.
 
-**BRUNO:** Lo sé. Si lo cuento, me echarán. Nadie compra al aldeano que rompió la noche.
+**BRUNO:** Lo sé. Si lo cuento, me echarán. Nadie compra al oso que rompió la noche.
 
 Pausa. Steve se sienta a su lado, parte un pan y le da la mitad.
 
@@ -259,6 +259,7 @@ Steve sonríe y le da medio pan. Miran el amanecer. Detrás, el farol violeta pa
 - Movimiento cúbico fiel a Minecraft, con anticipación y rebote exagerados en la comedia.
 - Las emociones se transmiten con cejas, párpados, inclinación de cabeza y postura. Hace falta un rig facial sencillo.
 - Bruno junta los brazos al mentir y los separa al decir la verdad (escena 6). Ese gesto marca su evolución.
+- Bruno se desplaza como oso pardo: camina y corre en cuatro patas; se incorpora sobre dos patas para negociar o expresarse, con una altura erguida aproximada de dos bloques. Evitar una locomoción humanoide.
 - El Custodio se mueve lento y pesado; sus grietas se cierran en la escena 7.
 
 ### Indicaciones de fotografía
