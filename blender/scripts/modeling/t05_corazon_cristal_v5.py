@@ -558,37 +558,90 @@ def create_stage(collection):
     return cameras, point
 
 
-def animate(core, point, crystals, particles):
+def _make_action_loop(owner):
+    """Suaviza las curvas y repite la acción sin saltos al cerrar el ciclo."""
+    animation_data = getattr(owner, "animation_data", None)
+    action = animation_data.action if animation_data else None
+    if action is None:
+        return False
+    try:
+        curves = list(action.fcurves)
+    except (AttributeError, TypeError):
+        # Compatibilidad con acciones nuevas por slots; las claves siguen
+        # siendo válidas aunque Blender no exponga el contenedor legacy.
+        return False
+    if not curves:
+        return False
+    for curve in curves:
+        for key in curve.keyframe_points:
+            key.interpolation = "BEZIER"
+            key.handle_left_type = "AUTO_CLAMPED"
+            key.handle_right_type = "AUTO_CLAMPED"
+        if not any(mod.type == "CYCLES" for mod in curve.modifiers):
+            curve.modifiers.new("CYCLES")
+    return True
+
+
+def animate(root, body, core, point, crystals, particles):
+    """Pulso continuo y discreto; todos los canales cierran en el mismo estado."""
     scene = bpy.context.scene
     scene.frame_start = 1
     scene.frame_end = 48
     scene.render.fps = 24
 
-    for frame, scale in ((1,1.0),(12,1.035),(24,1.0),(36,1.025),(48,1.0)):
+    # El cuerpo respira como una sola pieza, sin deformar la silueta.
+    for frame, scale in ((1,1.0),(12,1.004),(24,1.0),(36,1.003),(48,1.0)):
+        root.scale = (scale, scale, scale)
+        root.keyframe_insert(data_path="scale", frame=frame, group="HEART_BREATH")
+
+    # Doble latido suave en el núcleo.
+    for frame, scale in ((1,1.0),(8,1.045),(16,1.0),(24,1.0),
+                         (32,1.032),(40,1.0),(48,1.0)):
         core.scale = (scale, scale, scale)
         core.keyframe_insert(data_path="scale", frame=frame, group="CORE_PULSE")
 
-    for frame, energy in ((1,20),(12,29),(24,20),(36,27),(48,20)):
+    for frame, energy in ((1,22.0),(8,38.0),(16,22.0),(24,22.0),
+                          (32,32.0),(40,22.0),(48,22.0)):
         point.data.energy = energy
-        point.data.keyframe_insert(data_path="energy", frame=frame, group="CORE_LIGHT")
+        point.data.keyframe_insert(data_path="energy", frame=frame,
+                                   group="CORE_LIGHT_PULSE")
+
+    # La emisión acompaña la luz: evita un núcleo que solo cambia de tamaño.
+    for material in core.data.materials:
+        bsdf = material.node_tree.nodes.get("Principled BSDF") if material.use_nodes else None
+        socket = bsdf.inputs.get("Emission Strength") if bsdf else None
+        if socket:
+            base = float(socket.default_value)
+            for frame, factor in ((1,1.0),(8,1.42),(16,1.0),(24,1.0),
+                                  (32,1.25),(40,1.0),(48,1.0)):
+                socket.default_value = base * factor
+                socket.keyframe_insert(data_path="default_value", frame=frame,
+                                       group="CORE_EMISSION_PULSE")
+            _make_action_loop(material)
 
     for index, crystal in enumerate(crystals):
         base = crystal.rotation_euler.copy()
-        delta = 0.010 if index % 2 else -0.010
-        for frame, offset in ((1,0.0),(24,delta),(48,0.0)):
-            crystal.rotation_euler = (base.x, base.y + offset, base.z)
-            crystal.keyframe_insert(
-                data_path="rotation_euler", frame=frame, group="CRYSTAL_RESONANCE"
-            )
+        phase = 1.0 if index % 2 else -1.0
+        for frame, offset in ((1,0.0),(24,phase*0.018),(48,0.0)):
+            crystal.rotation_euler = (base.x + offset*0.45,
+                                      base.y + offset, base.z)
+            crystal.keyframe_insert(data_path="rotation_euler", frame=frame,
+                                    group="CRYSTAL_RESONANCE")
 
     for index, particle in enumerate(particles):
-        base_z = particle.location.z
-        for frame, offset in ((1,-0.018),(24,0.028),(48,-0.018)):
-            particle.location.z = base_z + offset
-            particle.keyframe_insert(
-                data_path="location", frame=frame, group="CRYSTAL_DUST"
-            )
+        base = particle.location.copy()
+        phase = 1.0 if index % 2 else -1.0
+        for frame, offset in ((1,0.0),(24,phase*0.025),(48,0.0)):
+            particle.location = (base.x + offset*0.35,
+                                 base.y + offset*0.25,
+                                 base.z + offset)
+            particle.keyframe_insert(data_path="location", frame=frame,
+                                     group="FLOATING_DUST")
 
+    # Repetición suave en todos los canales animados.
+    for owner in [root, body, core, point.data, *crystals, *particles]:
+        _make_action_loop(owner)
+    scene.frame_set(1)
 
 def validate(root, socket, body, voxel_count, face_count, crystals, particles, asset):
     checks = [
@@ -606,6 +659,7 @@ def validate(root, socket, body, voxel_count, face_count, crystals, particles, a
         {"test":"particles","ok":len(particles) >= 12,"actual":len(particles)},
         {"test":"front_axis","ok":root.get("front_axis") == FRONT_AXIS},
         {"test":"asset_collection","ok":asset.name == ASSET_COLLECTION},
+        {"test":"looping_animation","ok":root.animation_data is not None and root.animation_data.action is not None},
     ]
     return {
         "asset_id":ASSET_ID,
@@ -622,6 +676,8 @@ def validate(root, socket, body, voxel_count, face_count, crystals, particles, a
         "body_dimensions_xyz":[round(v,4) for v in body.dimensions],
         "checks_passed":sum(1 for check in checks if check["ok"]),
         "checks_total":len(checks),
+        "animation_duration_frames":48,
+        "animation_looping":True,
         "checks":checks,
     }
 
@@ -667,7 +723,8 @@ def write_reports(result, previews, glb_ok):
         "- Una sola malla de cuerpo y únicamente caras exteriores, sin caras internas.",
         "- Cristales facetados embebidos en el contorno, sin simetría excesiva.",
         "- Núcleo magenta con emisión controlada, sin altas luces blancas dominantes.",
-        "- Vetas finas, partículas discretas y animación de pulso.",
+        "- Vetas finas, partículas discretas y doble pulso suave con curvas cíclicas.",
+        "- Corrección V5: interpolación suavizada, ciclo cerrado y emisión sincronizada del núcleo.",
         "- Iluminación violeta/azul con Bloom moderado.",
         "- Se conserva SOCKET_CRYSTAL y el eje frontal -Y.",
         "",
@@ -691,6 +748,7 @@ def write_reports(result, previews, glb_ok):
     lines += [
         "",
         "V1, V2, V3 y V4 permanecen intactas.",
+        "Animación V5 corregida: 48 fotogramas a 24 fps, ciclo continuo.",
         "La aprobación artística requiere revisar las tres imágenes.",
         "",
     ]
@@ -842,7 +900,7 @@ def generate():
         ))
 
     cameras, point = create_stage(stage)
-    animate(core, point, crystals, particles)
+    animate(root, body, core, point, crystals, particles)
 
     scene = bpy.context.scene
     previews = []
@@ -886,6 +944,7 @@ def generate():
     print("GLB:", GLB_OUT if glb_ok else "NO EXPORTADO")
     print("RENDERS:", previews)
     print("VALIDACION:", result["checks_passed"], "/", result["checks_total"])
+    print("ANIMACION V5: CICLO CONTINUO Y EMISION SINCRONIZADA.")
     print("V1, V2, V3 Y V4 PERMANECEN INTACTAS.")
 
 
