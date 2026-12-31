@@ -455,7 +455,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--plan", required=True, help="Ruta del production_plan.json.")
     run.add_argument("--run-id", help="Reanuda una ejecución existente.")
     run.add_argument("--provider", choices=("openai", "ollama", "mock"), default="ollama")
-    run.add_argument("--model", help="Sobrescribe OPENAI_MODEL.")
+    run.add_argument("--model", help="Sobrescribe el modelo del proveedor seleccionado.")
     run.add_argument("--timeout", type=int, default=600)
 
     status = sub.add_parser("status", help="Muestra el estado persistido.")
