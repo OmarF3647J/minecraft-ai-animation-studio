@@ -155,7 +155,17 @@ def main():
 
     tasks_dir.mkdir(parents=True, exist_ok=True)
     for task_path, prompt in pending_writes:
-        task_path.write_text(prompt, encoding="utf-8")
+        if task_path.exists():
+            timestamp = __import__("datetime").datetime.now(
+                __import__("datetime").timezone.utc
+            ).strftime("%Y%m%dT%H%M%S%fZ")
+            backup_path = task_path.with_name(task_path.name + f".{timestamp}.bak")
+            import shutil
+            shutil.copy2(task_path, backup_path)
+            print(f"Copia de seguridad: {backup_path.relative_to(ROOT)}")
+        temporary_path = task_path.with_name(task_path.name + ".tmp")
+        temporary_path.write_text(prompt, encoding="utf-8")
+        temporary_path.replace(task_path)
         print(f"OK: {task_path.relative_to(ROOT)}")
     print("\n===================================")
     print("TAREAS PREPARADAS")
