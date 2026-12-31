@@ -1,6 +1,6 @@
 # Arquitectura objetivo: producción cinematográfica autónoma
 
-Estado: especificación de arquitectura; **no implica que el runtime autónomo ya esté implementado**.
+Estado: arquitectura objetivo con una primera implementación parcial del runtime; no implica que el estudio autónomo completo ya esté implementado.
 
 Rama de desarrollo: \`improve/cinematic-workflow\`.
 
@@ -254,3 +254,18 @@ Una persona proporciona una idea o una historia. El sistema puede planificar, pr
 La intervención humana se concentra en la intención creativa, las aprobaciones de hitos y los casos donde la evaluación automática no es fiable.
 
 La evidencia de éxito será una producción completa y reproducible con historia comprensible, personajes consistentes, actuaciones legibles, cámaras intencionales, sonido sincronizado, renders verificados y defectos críticos resueltos.
+
+
+## 14. Estado de implementación del runtime
+
+Actualización: 30 de diciembre de 2026. Rama: `improve/cinematic-workflow`.
+
+Se incorporó una primera implementación ejecutable en `runtime/`:
+
+- `runtime/providers.py`: contrato de proveedor, adaptador Mock para pruebas y adaptador OpenAI Responses configurable por variables de entorno.
+- `runtime/orchestrator.py`: ejecuta el siguiente agente en orden de dependencias, genera un entregable, calcula SHA-256 y persiste estado/eventos en `.studio/runs/<run_id>/run.json`.
+- Los entregables quedan en `review`; la aprobación humana los cambia a `passed` y desbloquea el siguiente agente.
+- El runtime no ejecuta código ni comandos escritos por el modelo y no sobrescribe entregables existentes.
+- `tests/test_orchestrator.py` cubre checkpoints, aprobación, reanudación, hash y protección de archivos.
+
+**Este es un primer runtime secuencial con revisión humana, no todavía el estudio autónomo completo.** Siguen pendientes el crítico multimodal, la corrección automática, los adaptadores tipados para Blender/FFmpeg, el control de recursos y la ejecución paralela segura. El hito A está en progreso; los hitos B–E siguen pendientes.
