@@ -1,103 +1,118 @@
 # Runtime de producción
 
-Este runtime ejecuta el siguiente agente disponible en el plan, persiste un checkpoint
-por ejecución y deja cada resultado en revisión antes de habilitar al siguiente agente.
+El runtime ejecuta el siguiente agente disponible, respeta las dependencias del plan,
+guarda un checkpoint por ejecución y deja cada entregable en revisión antes de
+desbloquear al siguiente especialista.
 
 ## Requisitos
 
 - Python 3.11 o superior.
-- Para generación real: una API key y un modelo habilitado.
-- El modo \`mock\` es únicamente para probar el runtime; no genera contenido creativo.
+- Un plan creado por `studio.py` (`production_plan.json`).
+- Para generación local: Ollama y un modelo instalado.
+- Para generación remota: una API key y un modelo habilitado en OpenAI.
 
-## Preparar el plan
+## Usar la producción existente
 
 Desde la raíz del repositorio:
 
-\`\`\`bash
-python studio.py "projects/historia/guion_definitivo.md" --output-dir projects/historia/runtime_production
-\`\`\`
+```bash
+python -m unittest discover -s tests -v
+```
 
-El directorio indicado debe contener o recibir su propio \`continuidad.md\` para que
-los agentes conserven el canon del proyecto. Para usar la producción histórica,
-también se puede ejecutar sobre su plan existente:
-
-\`\`\`bash
-python -m runtime.orchestrator run --plan projects/historia/production_plan.json --provider mock
-\`\`\`
+El plan narrativo de la película está en
+`projects/historia/production_plan.json`; la biblia de continuidad
+se carga desde `projects/historia/continuidad.md`.
 
 ## Generación local con Ollama (sin API key)
 
-1. Instala Ollama y descarga un modelo compatible con tu memoria disponible.
-2. Inicia el servidor con \`ollama serve\` si todavía no está activo.
-3. Comprueba el nombre exacto con \`ollama list\`.
-4. Desde la raíz del repositorio:
+1. Instala Ollama.
+2. Descarga un modelo adecuado para la memoria disponible en el equipo.
+3. Inicia el servidor con `ollama serve` si no está activo.
+4. Comprueba el nombre exacto con `ollama list`.
+5. Ejecuta el primer agente:
 
-\`\`\`bash
+```bash
 export OLLAMA_MODEL="nombre-exacto-del-modelo"
-python -m runtime.orchestrator run --plan projects/historia/production_plan.json --provider ollama
-\`\`\`
+python -m runtime.orchestrator run \
+  --plan projects/historia/production_plan.json \
+  --provider ollama
+```
 
-El adaptador usa el endpoint local compatible con Responses en
-\`http://localhost:11434/v1/responses\`; no necesita API key local.
-Puedes sobrescribir el servidor con \`OLLAMA_BASE_URL\` y el tiempo máximo con
-\`--timeout\`.
+El adaptador usa `http://localhost:11434/v1/responses` y no necesita
+API key para el servidor local. Puedes cambiar la dirección con
+`OLLAMA_BASE_URL` y el timeout con `--timeout`.
 
 ## Generación remota con OpenAI
 
-Configura las variables en la terminal; no escribas secretos en el repositorio:
+Configura las variables en la terminal; no guardes secretos en Git:
 
-\`\`\`bash
+```bash
 export OPENAI_API_KEY="..."
 export OPENAI_MODEL="..."
-python -m runtime.orchestrator run --plan projects/historia/production_plan.json --provider openai
-\`\`\`
+python -m runtime.orchestrator run \
+  --plan projects/historia/production_plan.json \
+  --provider openai
+```
 
-El adaptador usa la API Responses. El modelo queda configurable mediante
-\`OPENAI_MODEL\`; la disponibilidad depende de la cuenta y el proyecto API.
+El adaptador usa la API Responses. La disponibilidad del modelo depende de la cuenta
+y del proyecto API.
 
-## Pruebas sin generar material de producción
+## Revisión, aprobación y reanudación
 
-Ejecuta la suite automatizada:
+Cada agente genera un entregable con estado `review`. El comando
+`run` imprime un `run_id` que identifica el checkpoint:
 
-\`\`\`bash
-python -m unittest discover -s tests -v
-\`\`\`
+```bash
+python -m runtime.orchestrator status \
+  --plan projects/historia/production_plan.json \
+  --run-id RUN_ID
 
-No ejecutes \`--provider mock\` sobre el plan real: genera deliberadamente un
-entregable de prueba marcado como MOCK.
+python -m runtime.orchestrator approve \
+  --plan projects/historia/production_plan.json \
+  --run-id RUN_ID \
+  --agent director \
+  --note "Visión aprobada"
 
-## Aprobar y continuar
+python -m runtime.orchestrator run \
+  --plan projects/historia/production_plan.json \
+  --run-id RUN_ID \
+  --provider ollama
+```
 
-Cada agente genera un entregable con estado \`review\`. Inspecciónalo antes de aprobarlo.
-El identificador de ejecución aparece en la salida:
+La aprobación verifica el SHA-256 del archivo. El siguiente agente solo se desbloquea
+cuando todas sus dependencias están en `passed`. Los checkpoints se
+guardan en `projects/historia/.studio/runs/<run_id>/run.json` y se
+excluyen de Git.
 
-\`\`\`bash
-python -m runtime.orchestrator status --plan projects/historia/production_plan.json --run-id RUN_ID
-python -m runtime.orchestrator approve --plan projects/historia/production_plan.json --run-id RUN_ID --agent director --note "Visión aprobada"
-python -m runtime.orchestrator run --plan projects/historia/production_plan.json --run-id RUN_ID --provider openai
-\`\`\`
+## Proveedores y pruebas
 
-El segundo agente solo queda desbloqueado cuando sus dependencias estén en \`passed\`.
-Los estados y eventos viven en \`<proyecto>/.studio/runs/<run_id>/run.json\`; se excluyen de Git.
+- `ollama`: generación local sin API key.
+- `openai`: generación mediante OpenAI Responses.
+- `mock`: únicamente para pruebas en planes temporales; genera un
+  entregable ficticio que nunca debe aprobarse ni mezclarse con producción real.
+
+No ejecutes `--provider mock` sobre el plan de la película. Para probar
+el código usa `python -m unittest discover -s tests -v`.
 
 ## Alcance de esta versión
 
 Implementado:
-- Adaptador de proveedor separado del orquestador.
-- Adaptador OpenAI Responses mediante HTTP de la biblioteca estándar.
+- Adaptadores de proveedor independientes.
+- OpenAI Responses y Ollama local mediante HTTP de la biblioteca estándar.
 - Proveedor mock para pruebas deterministas.
-- DAG ordenado por dependencias.
-- Estado persistente, hash SHA-256, eventos y reanudación.
+- Ejecución secuencial respetando el DAG de agentes.
+- Estado persistente, eventos, hash SHA-256 y reanudación.
 - Revisión y aprobación humana antes de continuar.
 - Protección contra sobrescribir entregables existentes.
+- Validación de rutas para impedir escribir fuera de la carpeta del proyecto.
 
-Todavía no implementado:
+Pendiente:
 - Ejecución paralela de agentes.
-- Herramientas Blender/FFmpeg invocadas por el runtime.
-- Crítico multimodal automático y bucle de reparación autónomo.
-- Aprobación automática basada en criterios objetivos.
-- Adaptadores de otros proveedores.
+- Herramientas tipadas para Blender y FFmpeg.
+- Evaluador visual multimodal y bucle automático de corrección.
+- Validación estructurada de shotlists, cámara, animación, audio y render.
+- Aprobación automática con evidencia.
 
-El texto devuelto por un modelo se guarda como entregable y nunca se ejecuta como código.
-La siguiente fase conectará herramientas tipadas y sandboxed para Blender/FFmpeg y
-validadores de calidad por shot_id.
+El texto generado por un modelo se guarda como entregable y nunca se ejecuta como
+código. El runtime actual es el primer núcleo de orquestación, no todavía el estudio
+cinematográfico autónomo completo.
