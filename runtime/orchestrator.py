@@ -21,6 +21,7 @@ from typing import Any
 
 from runtime.providers import (
     MockProvider,
+    OllamaResponsesProvider,
     OpenAIResponsesProvider,
     ProviderError,
     TextProvider,
@@ -453,9 +454,9 @@ def build_parser() -> argparse.ArgumentParser:
     run = sub.add_parser("run", help="Ejecuta la siguiente tarea lista.")
     run.add_argument("--plan", required=True, help="Ruta del production_plan.json.")
     run.add_argument("--run-id", help="Reanuda una ejecución existente.")
-    run.add_argument("--provider", choices=("openai", "mock"), default="openai")
+    run.add_argument("--provider", choices=("openai", "ollama", "mock"), default="ollama")
     run.add_argument("--model", help="Sobrescribe OPENAI_MODEL.")
-    run.add_argument("--timeout", type=int, default=180)
+    run.add_argument("--timeout", type=int, default=600)
 
     status = sub.add_parser("status", help="Muestra el estado persistido.")
     status.add_argument("--plan", required=True)
@@ -480,6 +481,10 @@ def main(argv: list[str] | None = None) -> int:
             if args.provider == "mock":
                 provider: TextProvider = MockProvider()
                 print("ADVERTENCIA: MockProvider solo prueba el runtime; no crea contenido real.")
+            elif args.provider == "ollama":
+                if args.model:
+                    os.environ["OLLAMA_MODEL"] = args.model
+                provider = OllamaResponsesProvider(timeout=args.timeout)
             else:
                 if args.model:
                     os.environ["OPENAI_MODEL"] = args.model
