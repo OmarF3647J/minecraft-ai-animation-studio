@@ -51,3 +51,7 @@ No saturar visualmente las escenas.
 Mantener el estilo Minecraft.
 Optimizar el rendimiento.
 Validar los efectos antes del render final.
+
+
+## Dirección visual de esta producción
+Consulta `projects/historia/deliverables/referencia_estilo_animacion.md`. Los VFX deben reforzar la actuación y conservar el lenguaje cúbico: partículas de bloques, brillo violeta contenido, hilos de luz absorbida y onda dorada restauradora. Mantén controlados bloom, glare, niebla y motion blur. No conviertas la restauración del Custodio en una explosión destructiva.
