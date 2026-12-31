@@ -182,11 +182,12 @@ Pose neutral: rotación cero, escala uno y transformaciones aplicadas cuando no 
 
 ## 6. Archivos generados y rutas
 
-En esta ejecución se genera únicamente este documento:
+En esta etapa quedan versionados estos archivos:
 
+- `blender/scripts/modeling/t05_corazon_cristal.py` — generador procedural del recurso PRP_002, con socket, materiales, vistas de revisión, exportación GLB e informes automáticos. **El script está creado, pero todavía no se ha ejecutado en Blender.**
 - `projects/historia/deliverables/04_modeler.md` — especificación de modelado, recursos, jerarquías, sockets, bloqueos y validaciones.
 
-No se han generado ni modificado archivos `.blend`, GLB, PNG, rigs, renders ni scripts de modelado en esta entrega. No se afirma que existan modelos terminados.
+El script generará al ejecutarse el BLEND, GLB, tres PNG de revisión y los informes indicados en su código. Esos archivos todavía no existen en esta entrega. No se afirma que el modelo esté terminado ni aprobado.
 
 ## 7. Resultado para el siguiente agente
 
