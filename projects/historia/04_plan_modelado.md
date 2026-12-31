@@ -45,7 +45,7 @@ Cada identificador es único y da nombre a la colección y al archivo GLB, por e
 | --- | --- | --- |
 | ENV\_001 | Bloques de construcción | 01 |
 | CHR\_001 | Steve | 02 |
-| CHR\_002 | Bruno | 03 |
+| CHR\_002 | Bruno (oso pardo) | 03 |
 | CHR\_003 | Custodio | 04 |
 | PRP\_001 | Mochila | 05 |
 | PRP\_002 | Corazón de cristal | 05 |
@@ -88,7 +88,7 @@ Cada tarea entrega su script (`blender/scripts/modeling/tNN_nombre.py`), sus ren
 | 00 | Base: entorno, paleta, funciones comunes y validador | `comun.py`, `validar.py`, `prueba.blend` | `bpy` funciona sin interfaz; un cubo mide 1 unidad y se renderiza | Pendiente |
 | 01 | Texturas y bloques de construcción | `bloques.blend`, texturas PNG | encajan sin huecos y se ven nítidos | Pendiente |
 | 02 | Steve (2 bloques) | `steve.blend` | brazos y piernas independientes; sostiene espada y pan | Pendiente |
-| 03 | Bruno (2 bloques) | `bruno.blend` | brazos con pivote en hombros que se juntan y separan; cierra los ojos | Pendiente |
+| 03 | Bruno, oso pardo (altura erguida aproximada de 2 bloques) | `bruno.blend` | silueta de oso; locomoción en cuatro patas; puede incorporarse sobre las patas traseras; patas delanteras independientes para gestos; mochila compatible; cierra los ojos | Pendiente |
 | 04 | Custodio (10 bloques) | `custodio.blend` | la pupila se contrae (P27); mano donde cabe Bruno; hueco exacto del cristal; grietas que se cierran | Pendiente |
 | 05 | Mochila, cristal, paño y corona de esmeraldas | `mochila.blend`, `cristal.blend`, `corona.blend` | la tapa abre; el cristal encaja en mochila, pecho y altar | Pendiente |
 | 06 | Espada, pan, antorchas, faroles violeta y de piedra | `objetos_mano.blend` | antorcha y faroles se encienden y apagan | Pendiente |
@@ -115,7 +115,7 @@ El modelador entrega piezas, pivotes y jerarquía; el rig y la animación son de
 | Modelo | Piezas móviles | Pivotes |
 | --- | --- | --- |
 | Steve | `head`, `body`, `arm_L`, `arm_R`, `leg_L`, `leg_R`, cejas, párpados, boca | cuello, hombros y caderas |
-| Bruno | las mismas; brazos independientes, no cruzados fijos | cuello, hombros y caderas |
+| Bruno (oso pardo) | cabeza, torso, hocico, patas delanteras independientes, patas traseras, cola y párpados | cuello, hombros delanteros, caderas, rodillas/tobillos según rig; root y centro de gravedad adaptados a locomoción cuadrúpeda y postura bípeda |
 | Custodio | cabeza, pupila, brazos, mano, piernas, grietas | articulaciones; centro del ojo para la pupila |
 | Mochila | `lid` | borde trasero de la tapa |
 | Puerta y escalera | `gate`, `ladder` | bisagra y base |
@@ -128,7 +128,7 @@ El modelador entrega piezas, pivotes y jerarquía; el rig y la animación son de
 
 ## Skins, GLB y Blockbench
 
-- **Skins:** Steve usa la distribución clásica de skin de Minecraft, PNG de 64×64 con brazos de 4 píxeles. Bruno y el Custodio usan un mapa propio que se documenta en su informe; el de Bruno difiere del aldeano original por sus brazos independientes.
+- **Skins:** Steve usa la distribución clásica de skin de Minecraft, PNG de 64×64 con brazos de 4 píxeles. Bruno y el Custodio usan mapas propios que se documentan en sus informes. La textura de Bruno debe corresponder a un oso pardo cúbico; no reutilizar la apariencia ni el mapa UV de un aldeano humanoide.
 - **GLB:** se exporta a `assets/exports/glb/` y se reimporta en un archivo vacío para revisar escala, jerarquía, texturas y filtro nítido. Las luces y efectos que no se conserven se anotan.
 - **Blockbench:** se usan cuboides con grupos y pivotes nombrados. La vía de intercambio propuesta es OBJ a un modelo genérico; hay que probarla en la tarea 00, porque OBJ no conserva jerarquía ni pivotes. Cada informe guarda las medidas y pivotes para reconstruirlos.
 
