@@ -101,3 +101,7 @@ Entrega tu resultado en Markdown con estas secciones:
 - Recursos necesarios
 - Resultado para el siguiente agente
 - Dudas o problemas pendientes
+
+
+## Dirección visual obligatoria de esta producción
+Lee `projects/historia/deliverables/referencia_estilo_animacion.md`. Diseña cámaras motivadas por la acción e iluminación cinematográfica con siluetas legibles, profundidad y contraste controlado. Respeta paleta dorado/azul/violeta, el eje Steve-izquierda/Bruno-derecha y el espejo P01/P73. No sacrifiques la lectura de rostros o acciones por efectos de cámara o atmósfera.
