@@ -1,0 +1,62 @@
+{
+  "asset_id": "PRP_002_CORAZON_CRISTAL",
+  "approval_status": "PROVISIONAL_REQUIRES_ART_DIRECTION",
+  "blender_version": "4.5.17 LTS",
+  "front_axis": "-Y",
+  "dimensions_blocks_xyz": [
+    0.56,
+    0.24,
+    0.48
+  ],
+  "voxel_count": 27,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "test": "asset_root",
+      "ok": true
+    },
+    {
+      "test": "crystal_socket",
+      "ok": true
+    },
+    {
+      "test": "voxel_count",
+      "ok": true,
+      "actual": 27,
+      "expected": 27
+    },
+    {
+      "test": "dimensions",
+      "ok": true,
+      "actual": [
+        0.56,
+        0.24,
+        0.48
+      ],
+      "expected": [
+        0.56,
+        0.24,
+        0.48
+      ]
+    },
+    {
+      "test": "materials",
+      "ok": true
+    },
+    {
+      "test": "asset_collection",
+      "ok": true
+    }
+  ],
+  "glb_exported": true,
+  "preview_files": [
+    "/home/omar/Repositorios/minecraft-ai-animation-studio/projects/historia/renders/modelos/PRP_002_front.png",
+    "/home/omar/Repositorios/minecraft-ai-animation-studio/projects/historia/renders/modelos/PRP_002_side.png",
+    "/home/omar/Repositorios/minecraft-ai-animation-studio/projects/historia/renders/modelos/PRP_002_threequarter.png"
+  ],
+  "blend_file": "/home/omar/Repositorios/minecraft-ai-animation-studio/projects/historia/assets/models/props/PRP_002_CORAZON_CRISTAL.blend",
+  "glb_file": "/home/omar/Repositorios/minecraft-ai-animation-studio/projects/historia/assets/exports/glb/PRP_002_CORAZON_CRISTAL.glb",
+  "human_visual_approval": false,
+  "generated_at_utc": "2026-12-31T04:42:35.018799+00:00"
+}
