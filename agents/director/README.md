@@ -83,3 +83,7 @@ para que cada uno pueda realizarlo.
 - No asumir que una escena está terminada
   sin una validación.
 - Priorizar herramientas gratuitas y de código abierto.
+
+## Continuidad obligatoria del proyecto
+
+Antes de proponer cambios, consulta `projects/historia/continuidad.md` cuando trabajes en esa producción. Bruno es un oso pardo, no un aldeano; Steve conserva la skin oficial del proyecto y el Custodio no es un villano ni debe morir. Distingue los datos aprobados de las ideas nuevas y no contradigas la biblia de continuidad.
