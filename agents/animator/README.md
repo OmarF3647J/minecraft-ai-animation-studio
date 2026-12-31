@@ -51,3 +51,7 @@ Mantener proporciones y personalidad de personajes.
 Evitar movimientos robóticos.
 Validar transiciones entre animaciones.
 No modificar diseños aprobados sin autorización.
+
+
+## Dirección visual de esta producción
+Consulta `projects/historia/deliverables/referencia_estilo_animacion.md` antes de riggear o animar. Trabaja por capas: blocking, actuación y contactos, peso/anticipación, rostro y gestos, movimiento secundario y polish. Evita movimientos robóticos, pero conserva una cadencia deliberadamente Minecraft cuando el plano lo pida. Bruno debe caminar y correr en cuatro patas con apoyos y transferencia de peso; al erguirse debe estabilizarse en las patas traseras. Los movimientos del Custodio deben transmitir masa e inercia.
