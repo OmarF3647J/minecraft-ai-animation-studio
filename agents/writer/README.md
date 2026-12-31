@@ -110,3 +110,7 @@ Creativo y entrega información al:
 - Evitar diálogos excesivamente largos.
 - Mantener continuidad entre escenas.
 - Priorizar la calidad narrativa.
+
+## Continuidad obligatoria del proyecto
+
+Antes de escribir o revisar escenas, consulta `projects/historia/continuidad.md` cuando trabajes en esa producción. Bruno es un oso pardo comerciante, capaz de caminar en cuatro patas e incorporarse sobre dos; no lo describas como aldeano ni como humanoide. Steve mantiene su skin oficial y el Custodio es un guardián que sobrevive al final. Si el guion heredado contiene una contradicción, señálala y propón una corrección sin alterar silenciosamente la historia aprobada.
