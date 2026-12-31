@@ -37,7 +37,9 @@ El repositorio ya contiene diez perfiles especializados:
 
 También existen \`studio.py\`, \`prepare_agents.py\`, documentos de continuidad, planes de producción, shotlists, scripts de Blender y pruebas.
 
-**Limitación actual:** \`studio.py\` valida perfiles y dependencias y genera \`production_plan.json\`. \`prepare_agents.py\` crea prompts con la historia, la biblia y entregables anteriores disponibles. La ejecución de esos prompts sigue siendo manual. No debe describirse este flujo como un runtime multiagente autónomo.
+**Estado actual del runtime:** studio.py valida los diez perfiles y produce production_plan.json. prepare_agents.py prepara archivos de tarea para el flujo manual heredado. El nuevo módulo runtime/ ejecuta secuencialmente el siguiente agente disponible, consulta un proveedor (Ollama local u OpenAI Responses), escribe un entregable, registra su hash y lo deja en revisión. Una aprobación explícita desbloquea la siguiente etapa.
+
+**Limitación actual:** el runtime todavía no invoca herramientas de Blender o FFmpeg, no inspecciona imágenes, no corrige planos por sí solo y no ejecuta agentes en paralelo. Por tanto, ya existe un primer orquestador ejecutable, pero todavía no el estudio autónomo completo.
 
 ## 3. Arquitectura lógica objetivo
 
@@ -83,7 +85,7 @@ Production Orchestrator
              Render final y entrega
 \`\`\`
 
-El diagrama representa el objetivo de diseño, no una implementación ya conectada.
+El diagrama representa la arquitectura objetivo. La implementación actual solo cubre el control secuencial de agentes, proveedor de texto, checkpoints y aprobación humana; la ejecución visual y el ciclo de crítica aún están pendientes.
 
 ## 4. Responsabilidades del orquestador
 
