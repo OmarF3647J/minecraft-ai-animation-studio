@@ -103,3 +103,7 @@ Entrega tu resultado en Markdown con estas secciones:
 - Recursos necesarios
 - Resultado para el siguiente agente
 - Dudas o problemas pendientes
+
+
+## Dirección visual obligatoria de esta producción
+Lee `projects/historia/deliverables/referencia_estilo_animacion.md`. Mantén VFX cúbicos y subordinados a la actuación. Conserva el brillo del corazón dentro de la mochila hasta P45; haz legibles la absorción de llamas y la onda dorada; controla bloom, glare, niebla y motion blur. No conviertas la recuperación del Custodio en destrucción.
