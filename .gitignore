@@ -13,10 +13,18 @@ env/
 *.blend1@
 *.backup
 
+# Secretos e integraciones locales
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
 # Sistema operativo
 .DS_Store
 Thumbs.db
 
-# Temporales
+# Temporales y logs
 *.tmp
 *.log
